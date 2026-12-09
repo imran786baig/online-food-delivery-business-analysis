@@ -1,0 +1,240 @@
+Issue Id,Parent Id,Issue Type,Summary,Description,Priority,Story Points,Sprint,Status,Labels,Epic Name,Reference
+1,,Epic,User Account Management,"Registration, login, password reset and profile.",High,,,To Do,ofdms epic,User Account Management,EP-01
+2,,Epic,Restaurant & Menu Discovery,Finding restaurants and browsing menus.,High,,,To Do,ofdms epic,Restaurant & Menu Discovery,EP-02
+3,,Epic,"Cart, Checkout & Payment","Building an order, checkout, payment and confirmation.",High,,,To Do,ofdms epic,"Cart, Checkout & Payment",EP-03
+4,,Epic,Order Tracking & Delivery,"Tracking, cancellation and rider delivery flow.",High,,,To Do,ofdms epic,Order Tracking & Delivery,EP-04
+5,,Epic,Restaurant Operations,Restaurant order handling and menu management.,High,,,To Do,ofdms epic,Restaurant Operations,EP-05
+6,,Epic,Feedback & Administration,"Ratings, complaints and platform administration.",High,,,To Do,ofdms epic,Feedback & Administration,EP-06
+7,1,Story,US-001: To register with my mobile number and verify it with an OTP,"As a customer, I want to register with my mobile number and verify it with an OTP, so that I can place orders under a secure, verified account.
+
+Linked requirements: FR-001, FR-002
+
+Acceptance criteria:
+AC-001-01 [Positive] Given I am on the Registration page and my mobile number is not registered, when I enter a valid name, mobile number, email and password and submit, then enter the correct 6-digit OTP within 5 minutes, then my account is created, I am logged in and taken to the Home page with the message 'Welcome to ZaikaGo'.
+AC-001-02 [Negative] Given the mobile number +92 300 1234567 is already registered, when I try to register with that number, then registration is blocked and I see 'This number is already registered. Log in instead?' with a link to Login.
+AC-001-03 [Validation] Given I am on the Registration page, when I enter a password shorter than 8 characters or without a number, then the field shows 'Password must be at least 8 characters and include a letter and a number' and the Create account button stays disabled.
+AC-001-04 [Negative] Given I have received an OTP, when I enter a wrong code, or the correct code after 5 minutes, then I see 'The code is incorrect or has expired' and can request a new code.
+AC-001-05 [Edge] Given I have already requested a new OTP 3 times, when I try to request another OTP, then the Resend option is disabled and I see 'Too many attempts. Try again in 30 minutes.'.",High,5,Sprint 1,To Do,ofdms ep-01,,US-001
+8,7,Sub-task,Build UI for US-001,Sub-task of US-001.,High,,Sprint 1,To Do,ofdms,,US-001-UI
+9,7,Sub-task,Implement back-end logic and API for US-001,Sub-task of US-001.,High,,Sprint 1,To Do,ofdms,,US-001-API
+10,7,Sub-task,Write and execute test cases for US-001,Sub-task of US-001.,High,,Sprint 1,To Do,ofdms,,US-001-QA
+11,1,Story,"US-002: To log in with my mobile number or email and password, and reset my password if I forget it","As a registered customer, I want to log in with my mobile number or email and password, and reset my password if I forget it, so that I can access my orders and saved addresses.
+
+Linked requirements: FR-003, FR-004, FR-005
+
+Acceptance criteria:
+AC-002-01 [Positive] Given I have a verified account, when I enter my registered mobile number or email and the correct password, then I am logged in and returned to the page I was on, or to the Home page.
+AC-002-02 [Negative] Given I have a verified account, when I enter a wrong password, then I see 'Incorrect mobile number/email or password' without being told which field is wrong.
+AC-002-03 [Edge] Given I have entered a wrong password 4 times in a row, when I enter a wrong password a 5th time, then my account is locked for 15 minutes and I see 'Too many failed attempts. Try again in 15 minutes or reset your password.'.
+AC-002-04 [Positive] Given I have forgotten my password, when I choose 'Forgot password', enter the OTP sent to my mobile and set a new valid password, then my password is changed and I can log in with the new password.",High,3,Sprint 1,To Do,ofdms ep-01,,US-002
+12,11,Sub-task,Build UI for US-002,Sub-task of US-002.,High,,Sprint 1,To Do,ofdms,,US-002-UI
+13,11,Sub-task,Implement back-end logic and API for US-002,Sub-task of US-002.,High,,Sprint 1,To Do,ofdms,,US-002-API
+14,11,Sub-task,Write and execute test cases for US-002,Sub-task of US-002.,High,,Sprint 1,To Do,ofdms,,US-002-QA
+15,2,Story,"US-003: To browse, search and filter restaurants that deliver to my address","As a customer, I want to browse, search and filter restaurants that deliver to my address, so that I can quickly find food I want from places that can actually deliver to me.
+
+Linked requirements: FR-007, FR-008, FR-009, FR-010, FR-011
+
+Acceptance criteria:
+AC-003-01 [Positive] Given my delivery address is set to DHA Phase 5, Lahore, when I open the Restaurants page, then I see only restaurants whose delivery radius covers my address, each showing name, cuisine, rating, delivery time, delivery fee, minimum order and open/closed status.
+AC-003-02 [Positive] Given I am on the Restaurants page, when I search for 'biryani', then within 2 seconds I see restaurants whose name, cuisine or dishes match 'biryani'.
+AC-003-03 [Positive] Given I am viewing search results, when I apply the filters Cuisine = Pakistani and Rating 4.0+ and sort by delivery time, then only matching restaurants are shown, ordered from fastest to slowest delivery.
+AC-003-04 [Negative] Given no restaurant matches my search, when I search for 'sushi', then I see 'No restaurants found for ""sushi""' with a suggestion to clear filters or try another dish.
+AC-003-05 [Edge] Given a restaurant is closed or paused, when it appears in my results, then it is labelled 'Currently unavailable', shown after open restaurants, and I cannot add its items to my cart.",High,8,Sprint 1,To Do,ofdms ep-02,,US-003
+16,15,Sub-task,Build UI for US-003,Sub-task of US-003.,High,,Sprint 1,To Do,ofdms,,US-003-UI
+17,15,Sub-task,Implement back-end logic and API for US-003,Sub-task of US-003.,High,,Sprint 1,To Do,ofdms,,US-003-API
+18,15,Sub-task,Write and execute test cases for US-003,Sub-task of US-003.,High,,Sprint 1,To Do,ofdms,,US-003-QA
+19,2,Story,"US-004: To view a restaurant's menu with prices, options and availability","As a customer, I want to view a restaurant's menu with prices, options and availability, so that I know exactly what I can order and what it will cost.
+
+Linked requirements: FR-012, FR-013, FR-014
+
+Acceptance criteria:
+AC-004-01 [Positive] Given I open Tandoor Tales from the restaurant list, when the menu loads, then I see items grouped by category with name, description, price in PKR and image.
+AC-004-02 [Positive] Given an item has options (e.g., Chicken Biryani: Single Rs. 650 / Full Rs. 1,150), when I select the Full option and the 'Extra raita (+Rs. 80)' add-on, then the item price updates to Rs. 1,230 before I add it to the cart.
+AC-004-03 [Negative] Given an item is marked sold out by the restaurant, when I view the menu, then the item is greyed out, labelled 'Sold out' and has no Add button.
+AC-004-04 [Edge] Given an item has a required option (size), when I try to add it without choosing a size, then I see 'Please choose a size' and the item is not added.",High,5,Sprint 1,To Do,ofdms ep-02,,US-004
+20,19,Sub-task,Build UI for US-004,Sub-task of US-004.,High,,Sprint 1,To Do,ofdms,,US-004-UI
+21,19,Sub-task,Implement back-end logic and API for US-004,Sub-task of US-004.,High,,Sprint 1,To Do,ofdms,,US-004-API
+22,19,Sub-task,Write and execute test cases for US-004,Sub-task of US-004.,High,,Sprint 1,To Do,ofdms,,US-004-QA
+23,3,Story,"US-005: To add, update and remove items in my cart and see the full cost","As a customer, I want to add, update and remove items in my cart and see the full cost, so that I can review my order and total before I check out.
+
+Linked requirements: FR-015, FR-016, FR-017, FR-018, FR-019, FR-020
+
+Acceptance criteria:
+AC-005-01 [Positive] Given I am viewing a menu, when I add 1 Chicken Biryani (Rs. 650) and 2 Seekh Kebab (Rs. 420 each), then the cart shows 3 items, subtotal Rs. 1,490, delivery fee and grand total.
+AC-005-02 [Positive] Given my cart has 2 Seekh Kebab, when I change the quantity to 3 or remove the item, then the subtotal and grand total update immediately.
+AC-005-03 [Edge] Given my cart has items from Tandoor Tales, when I add an item from Crust & Co. Pizza, then I am asked 'Start a new cart? Your Tandoor Tales items will be removed.' and the cart only changes if I confirm.
+AC-005-04 [Negative] Given the restaurant minimum order is Rs. 500 and my subtotal is Rs. 420, when I try to proceed to checkout, then the Checkout button is disabled and I see 'Add Rs. 80 more to place this order'.
+AC-005-05 [Validation] Given an item is in my cart, when I try to set the quantity to 21, then the quantity stays at 20 and I see 'You can add between 1 and 20 of this item'.
+AC-005-06 [Positive] Given I am logged in and have items in my cart, when I close the browser and return within 24 hours, then my cart still contains the same items.",High,5,Sprint 2,To Do,ofdms ep-03,,US-005
+24,23,Sub-task,Build UI for US-005,Sub-task of US-005.,High,,Sprint 2,To Do,ofdms,,US-005-UI
+25,23,Sub-task,Implement back-end logic and API for US-005,Sub-task of US-005.,High,,Sprint 2,To Do,ofdms,,US-005-API
+26,23,Sub-task,Write and execute test cases for US-005,Sub-task of US-005.,High,,Sprint 2,To Do,ofdms,,US-005-QA
+27,3,Story,"US-006: To enter or choose my delivery address, add instructions and apply a promo code at checkout","As a customer, I want to enter or choose my delivery address, add instructions and apply a promo code at checkout, so that my food reaches the right place and I get any discount I am entitled to.
+
+Linked requirements: FR-006, FR-021, FR-022, FR-023
+
+Acceptance criteria:
+AC-006-01 [Positive] Given I have a saved address 'Home' within the delivery radius, when I select it at checkout and add the instruction 'Ring the bell twice', then the address, contact number and instruction appear in the order summary.
+AC-006-02 [Negative] Given I enter an address 12 km from a restaurant with an 8 km radius, when I try to continue, then I see 'This restaurant does not deliver to the selected address' and cannot continue.
+AC-006-03 [Positive] Given my subtotal is Rs. 1,490 and promo code ZAIKA100 (Rs. 100 off, minimum Rs. 1,000) is active, when I apply ZAIKA100, then a discount of Rs. 100 is shown and the grand total is reduced by Rs. 100.
+AC-006-04 [Negative] Given a promo code has expired or my subtotal is below its minimum, when I apply it, then I see a specific message ('This code has expired' or 'Add Rs. X more to use this code') and no discount is applied.
+AC-006-05 [Edge] Given an item in my cart was marked sold out after I added it, when I tap Place order, then the order is not placed and I see which item is no longer available so I can update the cart.",High,5,Sprint 2,To Do,ofdms ep-03,,US-006
+28,27,Sub-task,Build UI for US-006,Sub-task of US-006.,High,,Sprint 2,To Do,ofdms,,US-006-UI
+29,27,Sub-task,Implement back-end logic and API for US-006,Sub-task of US-006.,High,,Sprint 2,To Do,ofdms,,US-006-API
+30,27,Sub-task,Write and execute test cases for US-006,Sub-task of US-006.,High,,Sprint 2,To Do,ofdms,,US-006-QA
+31,3,Story,"US-007: To pay by Cash on Delivery, card or mobile wallet","As a customer, I want to pay by Cash on Delivery, card or mobile wallet, so that I can use the payment method that suits me.
+
+Linked requirements: FR-024, FR-025, FR-026
+
+Acceptance criteria:
+AC-007-01 [Positive] Given my grand total is Rs. 1,589, when I choose Cash on Delivery and place the order, then the order is created with status 'Placed' and payment method COD.
+AC-007-02 [Positive] Given I choose card payment, when I complete payment on the gateway's hosted page, then I return to ZaikaGo, the order status becomes 'Placed' and only the gateway transaction reference is stored.
+AC-007-03 [Negative] Given I choose card payment, when the payment is declined or times out, then I see 'Payment was not completed. You have not been charged.' with Retry and Change payment method options, and the order is not sent to the restaurant.
+AC-007-04 [Edge] Given my payment has been pending for 10 minutes, when the time limit passes without a successful payment, then the order status becomes 'Payment Failed' and I am notified.
+AC-007-05 [Validation] Given my grand total is above Rs. 10,000, when I view the payment options, then Cash on Delivery is disabled with the note 'COD is available for orders up to Rs. 10,000'.",High,8,Sprint 2,To Do,ofdms ep-03,,US-007
+32,31,Sub-task,Build UI for US-007,Sub-task of US-007.,High,,Sprint 2,To Do,ofdms,,US-007-UI
+33,31,Sub-task,Implement back-end logic and API for US-007,Sub-task of US-007.,High,,Sprint 2,To Do,ofdms,,US-007-API
+34,31,Sub-task,Write and execute test cases for US-007,Sub-task of US-007.,High,,Sprint 2,To Do,ofdms,,US-007-QA
+35,3,Story,US-008: To confirm my order and receive an order ID and confirmation message,"As a customer, I want to confirm my order and receive an order ID and confirmation message, so that I have proof that the restaurant has received my order.
+
+Linked requirements: FR-027, FR-028, FR-049
+
+Acceptance criteria:
+AC-008-01 [Positive] Given I have completed checkout, when my order is confirmed, then I see a confirmation page with order ID (e.g., ZG-261209-0042), items, total, estimated delivery time and a 4-digit delivery code.
+AC-008-02 [Positive] Given my order has been confirmed, when the order is created, then I receive an SMS and email with the order ID, and the order appears on the restaurant dashboard within 5 seconds with an alert sound.
+AC-008-03 [Negative] Given I tap Place order twice quickly, when the request is processed, then only one order is created.",High,3,Sprint 2,To Do,ofdms ep-03,,US-008
+36,35,Sub-task,Build UI for US-008,Sub-task of US-008.,High,,Sprint 2,To Do,ofdms,,US-008-UI
+37,35,Sub-task,Implement back-end logic and API for US-008,Sub-task of US-008.,High,,Sprint 2,To Do,ofdms,,US-008-API
+38,35,Sub-task,Write and execute test cases for US-008,Sub-task of US-008.,High,,Sprint 2,To Do,ofdms,,US-008-QA
+39,4,Story,US-009: To track my order status and see the rider's location after pickup,"As a customer, I want to track my order status and see the rider's location after pickup, so that I know when my food will arrive without calling anyone.
+
+Linked requirements: FR-029, FR-030, FR-049
+
+Acceptance criteria:
+AC-009-01 [Positive] Given I have an active order, when I open My Orders and select it, then I see the current status, a timeline of completed steps with times and the estimated delivery time.
+AC-009-02 [Positive] Given the rider has picked up my order, when I view the tracking page, then I see the rider's first name, a Call rider button and the rider's location on a map, refreshed every 15 seconds.
+AC-009-03 [Positive] Given my order status changes, when the restaurant or rider updates it, then I get an in-app notification, and an SMS for Out for Delivery and Delivered.
+AC-009-04 [Edge] Given location data from the rider is not available for more than 2 minutes, when I view the map, then the last known location is shown with 'Location last updated X minutes ago'.",High,5,Sprint 3,To Do,ofdms ep-04,,US-009
+40,39,Sub-task,Build UI for US-009,Sub-task of US-009.,High,,Sprint 3,To Do,ofdms,,US-009-UI
+41,39,Sub-task,Implement back-end logic and API for US-009,Sub-task of US-009.,High,,Sprint 3,To Do,ofdms,,US-009-API
+42,39,Sub-task,Write and execute test cases for US-009,Sub-task of US-009.,High,,Sprint 3,To Do,ofdms,,US-009-QA
+43,4,Story,US-010: To cancel my order before the restaurant accepts it and get my money back if I paid online,"As a customer, I want to cancel my order before the restaurant accepts it and get my money back if I paid online, so that I am not charged for an order I no longer want.
+
+Linked requirements: FR-040, FR-041
+
+Acceptance criteria:
+AC-010-01 [Positive] Given my order status is 'Placed' and I paid by card, when I tap Cancel order and confirm, then the status becomes 'Cancelled', the restaurant is notified and I see 'Refund of Rs. 1,589 initiated'.
+AC-010-02 [Negative] Given the restaurant has accepted my order, when I open the order, then the Cancel button is not shown and a 'Contact support' link is shown instead.
+AC-010-03 [Positive] Given my COD order is in status 'Placed', when I cancel it, then the order is cancelled and no refund message is shown.
+AC-010-04 [Edge] Given the restaurant accepts my order at the same moment I tap Cancel, when both actions reach the system, then the first recorded action wins and I see the resulting status with an explanation.",Medium,3,Sprint 3,To Do,ofdms ep-04,,US-010
+44,43,Sub-task,Build UI for US-010,Sub-task of US-010.,Medium,,Sprint 3,To Do,ofdms,,US-010-UI
+45,43,Sub-task,Implement back-end logic and API for US-010,Sub-task of US-010.,Medium,,Sprint 3,To Do,ofdms,,US-010-API
+46,43,Sub-task,Write and execute test cases for US-010,Sub-task of US-010.,Medium,,Sprint 3,To Do,ofdms,,US-010-QA
+47,5,Story,"US-011: To receive new orders instantly, accept or reject them, update their status and pause my store when busy","As a restaurant manager, I want to receive new orders instantly, accept or reject them, update their status and pause my store when busy, so that my kitchen handles orders in an organised way without phone calls.
+
+Linked requirements: FR-028, FR-031, FR-032, FR-033, FR-034, FR-050
+
+Acceptance criteria:
+AC-011-01 [Positive] Given my store is Open, when a customer places an order, then the order appears in my New Orders list within 5 seconds with an alert sound and a 5-minute countdown.
+AC-011-02 [Positive] Given I have a new order, when I accept it and set preparation time to 25 minutes, then the status becomes 'Accepted', the customer sees the estimated time and a rider search starts.
+AC-011-03 [Negative] Given I want to reject an order, when I tap Reject without selecting a reason, then I see 'Please select a reason for rejecting the order' and the order is not rejected.
+AC-011-04 [Edge] Given a new order has had no response for 5 minutes, when the countdown ends, then the order is cancelled automatically, the customer is notified and a refund is started if prepaid.
+AC-011-05 [Positive] Given an order is being prepared, when I mark it 'Ready for Pickup', then the assigned rider and the customer are notified.
+AC-011-06 [Positive] Given my kitchen is overloaded, when I switch the store to Paused, then customers see my restaurant as 'Currently unavailable' and no new orders arrive until I reopen.
+AC-011-07 [Positive] Given I open the dashboard, when it loads, then I see today's orders, revenue, average preparation time, acceptance rate and average rating.",High,8,Sprint 2,To Do,ofdms ep-05,,US-011
+48,47,Sub-task,Build UI for US-011,Sub-task of US-011.,High,,Sprint 2,To Do,ofdms,,US-011-UI
+49,47,Sub-task,Implement back-end logic and API for US-011,Sub-task of US-011.,High,,Sprint 2,To Do,ofdms,,US-011-API
+50,47,Sub-task,Write and execute test cases for US-011,Sub-task of US-011.,High,,Sprint 2,To Do,ofdms,,US-011-QA
+51,5,Story,US-012: To add and edit menu items and mark items as sold out,"As a restaurant manager, I want to add and edit menu items and mark items as sold out, so that customers only see dishes we can actually serve, at the right price.
+
+Linked requirements: FR-035, FR-036
+
+Acceptance criteria:
+AC-012-01 [Positive] Given I am logged in as restaurant manager, when I add a new item 'Chicken Karahi (Half)' priced Rs. 1,450 in category 'Karahi' with a JPG image, then the item is saved and visible on the customer menu.
+AC-012-02 [Negative] Given I am adding an item, when I upload a 5 MB image or enter a price of Rs. 0, then I see the matching validation message and the item is not saved.
+AC-012-03 [Positive] Given Seekh Kebab is out of stock, when I toggle it to Sold out, then within 1 minute customers see it greyed out with 'Sold out'.
+AC-012-04 [Edge] Given an item is in a customer's cart, when I mark it sold out, then the customer is told at checkout that the item is no longer available.",High,5,Sprint 1,To Do,ofdms ep-05,,US-012
+52,51,Sub-task,Build UI for US-012,Sub-task of US-012.,High,,Sprint 1,To Do,ofdms,,US-012-UI
+53,51,Sub-task,Implement back-end logic and API for US-012,Sub-task of US-012.,High,,Sprint 1,To Do,ofdms,,US-012-API
+54,51,Sub-task,Write and execute test cases for US-012,Sub-task of US-012.,High,,Sprint 1,To Do,ofdms,,US-012-QA
+55,4,Story,"US-013: To receive delivery offers, record pickup and confirm delivery with the customer's code","As a delivery rider, I want to receive delivery offers, record pickup and confirm delivery with the customer's code, so that deliveries are assigned fairly and completed with proof.
+
+Linked requirements: FR-037, FR-038, FR-039
+
+Acceptance criteria:
+AC-013-01 [Positive] Given I am online and the nearest available rider, when an order is accepted by a restaurant, then I receive a delivery offer showing restaurant, drop-off area, distance and earnings, with 60 seconds to accept.
+AC-013-02 [Edge] Given I do not respond to an offer within 60 seconds, when the timer ends, then the offer is withdrawn from me and sent to the next nearest rider.
+AC-013-03 [Positive] Given I have collected the food, when I tap Picked up, then the order status becomes 'Out for Delivery' and the customer is notified.
+AC-013-04 [Negative] Given I am at the customer's door, when I enter a wrong delivery code, then I see 'Incorrect delivery code' and the order is not marked delivered.
+AC-013-05 [Positive] Given the customer gives me the correct 4-digit code, when I enter it, then the order is marked 'Delivered'.
+AC-013-06 [Negative] Given the customer is unreachable, when I try to mark the delivery failed before waiting 10 minutes and calling twice, then the option stays disabled; after both conditions are met I can select a reason and the admin is alerted.",High,8,Sprint 3,To Do,ofdms ep-04,,US-013
+56,55,Sub-task,Build UI for US-013,Sub-task of US-013.,High,,Sprint 3,To Do,ofdms,,US-013-UI
+57,55,Sub-task,Implement back-end logic and API for US-013,Sub-task of US-013.,High,,Sprint 3,To Do,ofdms,,US-013-API
+58,55,Sub-task,Write and execute test cases for US-013,Sub-task of US-013.,High,,Sprint 3,To Do,ofdms,,US-013-QA
+59,6,Story,US-014: To rate my order and raise a complaint if something went wrong,"As a customer, I want to rate my order and raise a complaint if something went wrong, so that I can share my experience and get problems resolved.
+
+Linked requirements: FR-042, FR-043
+
+Acceptance criteria:
+AC-014-01 [Positive] Given my order was delivered less than 7 days ago, when I give the restaurant 4 stars, the rider 5 stars and add a comment, then my rating is saved and shown on the restaurant page.
+AC-014-02 [Negative] Given my order is still Out for Delivery, or I already rated it, when I look for the rating option, then the Rate order option is not available.
+AC-014-03 [Positive] Given my order was delivered less than 48 hours ago, when I raise a complaint with category 'Missing item' and a description, then a complaint is created with status 'Open' and I receive a reference number.
+AC-014-04 [Validation] Given I am writing a review, when I type more than 500 characters, then input stops at 500 characters and a counter shows 500/500.",Medium,3,Sprint 3,To Do,ofdms ep-06,,US-014
+60,59,Sub-task,Build UI for US-014,Sub-task of US-014.,Medium,,Sprint 3,To Do,ofdms,,US-014-UI
+61,59,Sub-task,Implement back-end logic and API for US-014,Sub-task of US-014.,Medium,,Sprint 3,To Do,ofdms,,US-014-API
+62,59,Sub-task,Write and execute test cases for US-014,Sub-task of US-014.,Medium,,Sprint 3,To Do,ofdms,,US-014-QA
+63,6,Story,"US-015: To approve restaurants, manage user accounts, oversee orders and resolve complaints from one dashboard","As a administrator, I want to approve restaurants, manage user accounts, oversee orders and resolve complaints from one dashboard, so that the platform runs smoothly and issues are handled quickly.
+
+Linked requirements: FR-044, FR-045, FR-046, FR-047, FR-048, FR-051, FR-052
+
+Acceptance criteria:
+AC-015-01 [Positive] Given a restaurant has submitted a registration request with documents, when I approve it, then the restaurant can log in and becomes visible to customers once it opens.
+AC-015-02 [Positive] Given a rider account has repeated complaints, when I suspend the account with a reason, then the rider cannot log in, and the action is recorded in the audit log.
+AC-015-03 [Positive] Given an order has had no rider for 10 minutes, when I reassign it to an available rider, then the new rider receives the offer and the order shows the updated rider.
+AC-015-04 [Positive] Given a complaint is Open, when I move it to Resolved and add a resolution note, then the customer is notified and the complaint shows the note and date.
+AC-015-05 [Positive] Given I am on the admin dashboard, when I select 'Last 7 days', then I see total orders, gross order value, active restaurants, active riders, open complaints and cancellation rate, and can export to CSV.
+AC-015-06 [Positive] Given I want to run a promotion, when I create the code ZAIKA100 with Rs. 100 off, minimum Rs. 1,000 and expiry 31 Dec 2026, then the code becomes usable at checkout until it expires.
+AC-015-07 [Negative] Given a restaurant registration is missing its food authority licence, when I try to approve it, then approval is blocked with 'Required documents are missing', and I can only reject the request or ask for the documents.
+AC-015-08 [Validation] Given I am suspending a user account, when I leave the reason empty and select Suspend, then the account is not suspended and I see 'Please enter a reason for suspension'.",High,8,Sprint 3,To Do,ofdms ep-06,,US-015
+64,63,Sub-task,Build UI for US-015,Sub-task of US-015.,High,,Sprint 3,To Do,ofdms,,US-015-UI
+65,63,Sub-task,Implement back-end logic and API for US-015,Sub-task of US-015.,High,,Sprint 3,To Do,ofdms,,US-015-API
+66,63,Sub-task,Write and execute test cases for US-015,Sub-task of US-015.,High,,Sprint 3,To Do,ofdms,,US-015-QA
+67,,Task,Set up payment gateway sandbox account and test cards,"Supports: D-01, FR-025",High,3,Sprint 1,To Do,ofdms setup,,TASK-01
+68,,Task,"Prepare seed data for 6 pilot restaurants (menus, photos, hours)",Supports: D-04,High,2,Sprint 1,To Do,ofdms setup,,TASK-02
+69,,Task,Configure SMS gateway sender ID and OTP / order message templates,"Supports: D-02, FR-049",Medium,2,Sprint 1,To Do,ofdms setup,,TASK-03
+70,,Task,Set up maps / geocoding API key and delivery radius configuration,"Supports: D-03, FR-007",Medium,2,Sprint 1,To Do,ofdms setup,,TASK-04
+71,,Task,"Prepare UAT plan, test data and UAT sign-off checklist",Supports: SC-01,High,2,Sprint 3,To Do,ofdms setup,,TASK-05
+72,,Task,Review privacy policy and data retention wording against PECA 2016,Supports: NFR-015,Medium,1,Sprint 3,To Do,ofdms setup,,TASK-06
+73,,Bug,Cart total not recalculated after removing an add-on from an item,"EXAMPLE DEFECT FOR PORTFOLIO DEMONSTRATION - not from real test execution.
+
+Story: US-005 | Requirement: FR-017
+
+Steps to reproduce:
+1. Add Chicken Biryani (Full) with Extra raita
+2. Open cart and edit the item
+3. Remove Extra raita
+
+Expected: Subtotal decreases by Rs. 80 immediately
+Actual: Subtotal still includes Rs. 80 until page refresh",High,,Sprint 2,To Do,ofdms example-bug,,BUG-01
+74,,Bug,Promo code accepted when subtotal is below minimum after quantity change,"EXAMPLE DEFECT FOR PORTFOLIO DEMONSTRATION - not from real test execution.
+
+Story: US-006 | Requirement: FR-022
+
+Steps to reproduce:
+1. Subtotal Rs. 1,490, apply ZAIKA100
+2. Return to cart and reduce items to Rs. 840
+3. Go back to checkout
+
+Expected: Discount removed with message 'Add Rs. 160 more to use this code'
+Actual: Rs. 100 discount still applied",Medium,,Sprint 2,To Do,ofdms example-bug,,BUG-02
+75,,Bug,Restaurant countdown continues after order is accepted on another device,"EXAMPLE DEFECT FOR PORTFOLIO DEMONSTRATION - not from real test execution.
+
+Story: US-011 | Requirement: FR-031
+
+Steps to reproduce:
+1. Open order board on two devices
+2. Accept order on device A
+3. Observe device B
+
+Expected: Device B moves the order to Preparing within 5 seconds
+Actual: Device B still shows the countdown until refresh",Low,,Sprint 3,To Do,ofdms example-bug,,BUG-03
