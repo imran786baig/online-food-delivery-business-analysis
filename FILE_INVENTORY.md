@@ -1,11 +1,14 @@
 # File Inventory
 
-Online Food Delivery Management System (OFDMS): Business Analyst Portfolio Project, v1.0, 09 December 2026
+Online Food Delivery Management System (OFDMS): Business Analysis and Project Management Portfolio Project, v1.1, 10 December 2026
 
-Total files: 129 (including this inventory).
+Total files: 146 (including this inventory).
 
 | Folder | File | Type | Size |
 |---|---|---|---|
+| . | FILE_INVENTORY.md | MD | 11 KB |
+| . | QA_Consistency_Review.md | MD | 10 KB |
+| . | README.md | MD | 10 KB |
 | 01_Project_Overview | OFDMS_Problem_Statement.docx | DOCX | 269 KB |
 | 01_Project_Overview | OFDMS_Problem_Statement.pdf | PDF | 200 KB |
 | 01_Project_Overview | OFDMS_Project_Overview.docx | DOCX | 232 KB |
@@ -28,6 +31,8 @@ Total files: 129 (including this inventory).
 | 05_Process_Models_and_Diagrams/editable | 06_DFD_Level_1.drawio | DRAWIO | 19 KB |
 | 05_Process_Models_and_Diagrams/editable | 07_Customer_Journey_Map.drawio | DRAWIO | 23 KB |
 | 05_Process_Models_and_Diagrams/editable | 08_Stakeholder_Power_Interest_Grid.drawio | DRAWIO | 6 KB |
+| 05_Process_Models_and_Diagrams/mermaid | 09_Customer_Registration_Flow.mmd | MMD | 1 KB |
+| 05_Process_Models_and_Diagrams/mermaid | 10_Restaurant_Order_Management_Flow.mmd | MMD | 1 KB |
 | 05_Process_Models_and_Diagrams/png | 01_Use_Case_Diagram.png | PNG | 383 KB |
 | 05_Process_Models_and_Diagrams/png | 02_Process_Flow_Diagram.png | PNG | 267 KB |
 | 05_Process_Models_and_Diagrams/png | 03_Order_Status_Lifecycle.png | PNG | 106 KB |
@@ -36,6 +41,8 @@ Total files: 129 (including this inventory).
 | 05_Process_Models_and_Diagrams/png | 06_DFD_Level_1.png | PNG | 238 KB |
 | 05_Process_Models_and_Diagrams/png | 07_Customer_Journey_Map.png | PNG | 185 KB |
 | 05_Process_Models_and_Diagrams/png | 08_Stakeholder_Power_Interest_Grid.png | PNG | 219 KB |
+| 05_Process_Models_and_Diagrams/png | 09_Customer_Registration_Flow.png | PNG | 238 KB |
+| 05_Process_Models_and_Diagrams/png | 10_Restaurant_Order_Management_Flow.png | PNG | 256 KB |
 | 05_Process_Models_and_Diagrams/svg | 01_Use_Case_Diagram.svg | SVG | 19 KB |
 | 05_Process_Models_and_Diagrams/svg | 02_Process_Flow_Diagram.svg | SVG | 29 KB |
 | 05_Process_Models_and_Diagrams/svg | 03_Order_Status_Lifecycle.svg | SVG | 12 KB |
@@ -84,7 +91,7 @@ Total files: 129 (including this inventory).
 | 06_UI_UX_Wireframes_and_Designs/high_fidelity_previews | HF-Mobile_Menu.png | PNG | 596 KB |
 | 06_UI_UX_Wireframes_and_Designs/high_fidelity_previews | HF-Mobile_Tracking.png | PNG | 236 KB |
 | 06_UI_UX_Wireframes_and_Designs/interactive_prototype | README.md | MD | 1 KB |
-| 06_UI_UX_Wireframes_and_Designs/interactive_prototype | app.js | JS | 86 KB |
+| 06_UI_UX_Wireframes_and_Designs/interactive_prototype | app.js | JS | 87 KB |
 | 06_UI_UX_Wireframes_and_Designs/interactive_prototype | index.html | HTML | 1 KB |
 | 06_UI_UX_Wireframes_and_Designs/interactive_prototype | styles.css | CSS | 19 KB |
 | 06_UI_UX_Wireframes_and_Designs/low_fidelity_wireframes/png | WF-01_Login.png | PNG | 125 KB |
@@ -132,5 +139,16 @@ Total files: 129 (including this inventory).
 | 11_Portfolio_Presentation | OFDMS_Portfolio_Presentation.pdf | PDF | 1,222 KB |
 | 11_Portfolio_Presentation | OFDMS_Portfolio_Presentation.pptx | PPTX | 1,953 KB |
 | 12_Portfolio_Readme | README.md | MD | 8 KB |
-| (root) | QA_Consistency_Review.md | MD | 6 KB |
-| (root) | README.md | MD | 8 KB |
+| 13_Project_Management | OFDMS_Project_Management_Plan.docx | DOCX | 1,190 KB |
+| 13_Project_Management | OFDMS_Project_Management_Plan.pdf | PDF | 1,139 KB |
+| 13_Project_Management | OFDMS_Project_Tracker.xlsx | XLSX | 50 KB |
+| 13_Project_Management | README.md | MD | 5 KB |
+| 13_Project_Management/diagrams/mermaid | PM-01_Project_Lifecycle.mmd | MMD | 1 KB |
+| 13_Project_Management/diagrams/mermaid | PM-02_Scrum_Workflow.mmd | MMD | 1 KB |
+| 13_Project_Management/diagrams/mermaid | PM-03_Change_Approval_Workflow.mmd | MMD | 1 KB |
+| 13_Project_Management/diagrams/mermaid | PM-04_Escalation_Path.mmd | MMD | 1 KB |
+| 13_Project_Management/diagrams/png | PM-01_Project_Lifecycle.png | PNG | 159 KB |
+| 13_Project_Management/diagrams/png | PM-02_Scrum_Workflow.png | PNG | 197 KB |
+| 13_Project_Management/diagrams/png | PM-03_Change_Approval_Workflow.png | PNG | 172 KB |
+| 13_Project_Management/diagrams/png | PM-04_Escalation_Path.png | PNG | 53 KB |
+| 13_Project_Management/diagrams/png | PM-05_Gantt_Chart.png | PNG | 312 KB |
