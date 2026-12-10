@@ -1,0 +1,15 @@
+%% OFDMS change control workflow
+flowchart TD
+    A["Change requested<br/>(stakeholder, team or BA)"] --> B["BA logs CR in Change Request Log<br/>CR-NNN, status: Submitted"]
+    B --> C["BA + Tech Lead impact assessment<br/>scope, schedule, cost (PKR), risk, requirements, tests"]
+    C --> D{"Impact size?"}
+    D -- "Minor: ≤ 3 story points,<br/>no milestone or budget change" --> E["Product Owner decides<br/>at backlog refinement"]
+    D -- "Major: > 3 points, milestone moves<br/>or cost > PKR 100,000" --> F["Change Control Board<br/>Sponsor, PO, PM, Tech Lead"]
+    E --> G{"Decision"}
+    F --> G
+    G -- Approved --> H["Update BRD/FRD, backlog, RTM,<br/>test cases, schedule; version up"]
+    G -- Deferred --> I["Move to Phase 2 backlog<br/>status: Deferred"]
+    G -- Rejected --> J["Record reason in Decision Log<br/>inform requester"]
+    H --> K["Communicate in weekly status report"]
+    I --> K
+    J --> K

@@ -1,0 +1,16 @@
+%% OFDMS Scrum workflow - two-week sprints, three sprints for the pilot
+flowchart TD
+    PB[("Product Backlog<br/>15 stories, 6 tasks<br/>ordered by Product Owner")] --> REF["Backlog refinement<br/>Definition of Ready check"]
+    REF --> SP["Sprint Planning<br/>Day 1, 2 h<br/>goal + forecast ~30 pts"]
+    SP --> SB[("Sprint Backlog<br/>stories + sub-tasks")]
+    SB --> WORK["Sprint execution<br/>10 working days"]
+    WORK --> DS["Daily Scrum<br/>15 min, 10:00 PKT"]
+    DS --> WORK
+    WORK --> BOARD["Jira board<br/>To Do → In Progress → In Review → Done"]
+    BOARD --> DOD{"Meets<br/>Definition of Done?"}
+    DOD -- No --> WORK
+    DOD -- Yes --> INC["Potentially releasable increment"]
+    INC --> SR["Sprint Review<br/>Day 10, 1 h<br/>demo to PO & stakeholders"]
+    SR --> RETRO["Sprint Retrospective<br/>Day 10, 45 min"]
+    RETRO -- "improvements" --> SP
+    SR -- "feedback / new items" --> PB
