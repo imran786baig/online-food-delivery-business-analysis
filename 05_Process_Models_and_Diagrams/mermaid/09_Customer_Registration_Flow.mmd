@@ -1,0 +1,14 @@
+%% Customer registration flow - FR-001, FR-002, US-001, validation rules from the FRD
+flowchart TD
+    S(["Customer opens Registration page"]) --> F["Enter full name, mobile (+92 3XX XXXXXXX),<br/>email, password"]
+    F --> V{"Fields valid?<br/>name 2-50 letters, password ≥ 8 with letter + number"}
+    V -- No --> E1["Show field-level error"] --> F
+    V -- Yes --> U{"Mobile or email<br/>already registered?"}
+    U -- Yes --> E2["'This number/email is already registered'<br/>offer Login / Forgot password"] --> F
+    U -- No --> O["Send 6-digit OTP by SMS<br/>valid 5 minutes"]
+    O --> I["Customer enters OTP"]
+    I --> C{"OTP correct<br/>and not expired?"}
+    C -- Yes --> A["Create account, log customer in"] --> H(["Customer home page"])
+    C -- No --> R{"Resends used < 3?"}
+    R -- Yes --> RS["Customer taps Resend"] --> O
+    R -- No --> X["Registration blocked for this attempt;<br/>ask customer to try again later"] --> Z(["End"])

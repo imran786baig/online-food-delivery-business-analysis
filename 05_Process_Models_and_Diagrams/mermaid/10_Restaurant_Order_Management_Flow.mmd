@@ -1,0 +1,14 @@
+%% Restaurant order management flow (activity diagram) - FR-028, FR-031 to FR-034, RULE-05, RULE-07
+flowchart TD
+    S(["Order confirmed by customer<br/>status: Placed"]) --> P{"Store status?"}
+    P -- Paused --> NA["Store not shown as orderable;<br/>no new orders received (FR-034)"]
+    P -- Open --> N["New order appears on dashboard<br/>within 5 s with audible alert (FR-028)"]
+    N --> T{"Response within<br/>5 minutes?"}
+    T -- No --> AC["Auto-cancel order (FR-032)<br/>status: Cancelled"] --> REF
+    T -- Yes --> D{"Manager decision"}
+    D -- Reject --> RR["Select mandatory reason:<br/>Item unavailable / Kitchen busy /<br/>Closing soon / Other"] --> RJ["Status: Rejected<br/>customer notified by SMS + in-app"] --> REF
+    REF{"Prepaid order?"} -- Yes --> RF["Initiate full refund<br/>within 1 hour (RULE-07)"] --> END1(["End"])
+    REF -- No --> END1
+    D -- Accept --> EP["Set preparation time<br/>10-90 minutes (FR-033)"] --> ACC["Status: Accepted"]
+    ACC --> PR["Status: Preparing"] --> RD["Status: Ready for Pickup"]
+    RD --> RA["Rider assignment<br/>offer to nearest rider, 60 s per offer"] --> END2(["Hand over to rider flow"])
